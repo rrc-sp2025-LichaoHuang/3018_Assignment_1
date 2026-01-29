@@ -1,0 +1,37 @@
+{
+  "name": "assignment_2",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/rrc-sp2025-LichaoHuang/3018_Assignment_1#readme",
+  "bugs": {
+    "url": "https://github.com/rrc-sp2025-LichaoHuang/3018_Assignment_1/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rrc-sp2025-LichaoHuang/3018_Assignment_1.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "start": "ts-node src/server.ts"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.1.0",
+    "@types/supertest": "^6.0.3",
+    "jest": "^30.2.0",
+    "supertest": "^7.2.2",
+    "ts-jest": "^29.4.6",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
