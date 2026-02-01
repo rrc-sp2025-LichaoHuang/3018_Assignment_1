@@ -1,5 +1,11 @@
 import { tickets, Ticket } from "../../../data/tickets";
 
+export interface TicketUrgencyResult {
+  ticketAge: number;
+  urgencyScore: number;
+  urgencyLevel: string;
+}
+
 /**
  * Get all tickets
  */
