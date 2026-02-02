@@ -22,3 +22,8 @@ router.get("/", getAllTickets);
  */
 router.get("/:id", getTicketById);
 
+/**
+ * POST /api/v1/tickets
+ * Create a new ticket
+ */
+router.post("/", createTicket);
