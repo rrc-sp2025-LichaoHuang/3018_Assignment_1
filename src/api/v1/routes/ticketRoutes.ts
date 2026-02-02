@@ -33,3 +33,9 @@ router.post("/", createTicket);
  * Update ticket priority/status
  */
 router.put("/:id", updateTicket);
+
+/**
+ * DELETE /api/v1/tickets/:id
+ * Delete ticket
+ */
+router.delete("/:id", deleteTicket);
