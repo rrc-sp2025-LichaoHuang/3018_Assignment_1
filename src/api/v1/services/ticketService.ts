@@ -19,3 +19,52 @@ export const getAllTickets = (): Ticket[] => {
 export const getTicketById = (id: number): Ticket | undefined => {
   return tickets.find((ticket) => ticket.id === id);
 };
+
+export const calculateTicketUrgency = (
+  ticket: Ticket
+): TicketUrgencyResult => {
+  const MS_PER_DAY = 1000 * 60 * 60 * 24;
+
+  const ticketAge = Math.floor(
+    (Date.now() - ticket.createdAt.getTime()) / MS_PER_DAY
+  );
+
+  let baseScore = 0;
+
+  switch (ticket.priority) {
+    case "critical":
+      baseScore = 50;
+      break;
+    case "high":
+      baseScore = 30;
+      break;
+    case "medium":
+      baseScore = 20;
+      break;
+    case "low":
+      baseScore = 10;
+      break;
+  }
+
+  let urgencyScore = baseScore + ticketAge * 5;
+
+  if (ticket.status === "resolved") {
+    urgencyScore = 0;
+  }
+
+  let urgencyLevel = "Low urgency. Address when capacity allows.";
+
+  if (urgencyScore >= 80) {
+    urgencyLevel = "Critical. Immediate attention required.";
+  } else if (urgencyScore >= 50) {
+    urgencyLevel = "High urgency. Prioritize resolution.";
+  } else if (urgencyScore >= 30) {
+    urgencyLevel = "Moderate. Schedule for attention.";
+  }
+
+  return {
+    ticketAge,
+    urgencyScore,
+    urgencyLevel,
+  };
+};
