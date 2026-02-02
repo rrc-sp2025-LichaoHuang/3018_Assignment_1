@@ -3,7 +3,6 @@ import ticketRoutes from "./api/v1/routes/ticketRoutes";
 
 // Initialize Express application
 const app: Express = express();
-app.use(express.json());
 /**
  * Middleware
  */
