@@ -27,3 +27,9 @@ router.get("/:id", getTicketById);
  * Create a new ticket
  */
 router.post("/", createTicket);
+
+/**
+ * PUT /api/v1/tickets/:id
+ * Update ticket priority/status
+ */
+router.put("/:id", updateTicket);
