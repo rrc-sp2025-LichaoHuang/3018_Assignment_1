@@ -39,3 +39,10 @@ router.put("/:id", updateTicket);
  * Delete ticket
  */
 router.delete("/:id", deleteTicket);
+
+/**
+ * GET /api/v1/tickets/:id/urgency
+ * Calculate ticket urgency
+ */
+router.get("/:id/urgency", getTicketUrgency);
+
