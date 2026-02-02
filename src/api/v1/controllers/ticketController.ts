@@ -41,3 +41,41 @@ export const getTicketById = (req: Request, res: Response): void => {
         data: ticket
     });
 };
+
+export const createTicket = (req: Request, res: Response): void => {
+  const { title, description, priority, createdAt } = req.body;
+
+  if (!title) {
+    res.status(HTTP_STATUS.BAD_REQUEST).json({
+      message: "Missing required field: title",
+    });
+    return;
+  }
+
+  if (!description) {
+    res.status(HTTP_STATUS.BAD_REQUEST).json({
+      message: "Missing required field: description",
+    });
+    return;
+  }
+
+  if (!priority || !VALID_PRIORITIES.includes(priority)) {
+    res.status(HTTP_STATUS.BAD_REQUEST).json({
+      message:
+        "Invalid priority. Must be one of: critical, high, medium, low",
+    });
+    return;
+  }
+
+  const newTicket = ticketService.createTicket({
+    title,
+    description,
+    priority,
+    createdAt: createdAt ? new Date(createdAt) : new Date(),
+  });
+
+  res.status(HTTP_STATUS.CREATED).json({
+    message: "Ticket created successfully",
+    data: newTicket,
+  });
+};

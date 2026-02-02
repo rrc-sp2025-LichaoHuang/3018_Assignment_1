@@ -68,3 +68,29 @@ export const calculateTicketUrgency = (
     urgencyLevel,
   };
 };
+
+/**
+ * Create a new ticket
+ */
+export const createTicket = (data: {
+  title: string;
+  description: string;
+  priority: Ticket["priority"];
+  createdAt: Date;
+}): Ticket => {
+  const newId =
+    tickets.length > 0 ? tickets[tickets.length - 1].id + 1 : 1;
+
+  const newTicket: Ticket = {
+    id: newId,
+    title: data.title,
+    description: data.description,
+    priority: data.priority,
+    status: "open",
+    createdAt: data.createdAt,
+  };
+
+  tickets.push(newTicket);
+
+  return newTicket;
+};
