@@ -51,7 +51,7 @@ describe("Ticket Routes", () => {
 
       // ASSERT
       expect(response.status).toBe(404);
-      expect(response.body.message).toBe("Ticket not found");
+      expect(response.body.message).toBe("Ticket not found.");
     });
   });
 
