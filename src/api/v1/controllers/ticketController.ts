@@ -135,3 +135,23 @@ export const deleteTicket = (req: Request, res: Response): void => {
     message: "Ticket deleted successfully",
   });
 };
+
+export const getTicketUrgency = (req: Request, res: Response): void => {
+  const id = Number(req.params.id);
+
+  const ticket = ticketService.getTicketById(id);
+
+  if (!ticket) {
+    res.status(HTTP_STATUS.NOT_FOUND).json({
+      message: "Ticket not found",
+    });
+    return;
+  }
+
+  const urgency = ticketService.calculateTicketUrgency(ticket);
+
+  res.status(HTTP_STATUS.OK).json({
+    message: "Ticket urgency calculated successfully",
+    data: urgency,
+  });
+};
