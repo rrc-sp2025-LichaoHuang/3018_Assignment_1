@@ -94,3 +94,27 @@ export const createTicket = (data: {
 
   return newTicket;
 };
+
+/**
+ * Update ticket fields
+ */
+export const updateTicket = (
+  id: number,
+  updates: {
+    priority?: Ticket["priority"];
+    status?: Ticket["status"];
+  }
+): Ticket | undefined => {
+  const index = tickets.findIndex((ticket) => ticket.id === id);
+
+  if (index === -1) {
+    return undefined;
+  }
+
+  tickets[index] = {
+    ...tickets[index],
+    ...updates,
+  };
+
+  return structuredClone(tickets[index]);
+};

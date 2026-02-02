@@ -79,3 +79,42 @@ export const createTicket = (req: Request, res: Response): void => {
     data: newTicket,
   });
 };
+
+
+export const updateTicket = (req: Request, res: Response): void => {
+  const id = Number(req.params.id);
+  const { priority, status } = req.body;
+
+  if (priority && !VALID_PRIORITIES.includes(priority)) {
+    res.status(HTTP_STATUS.BAD_REQUEST).json({
+      message:
+        "Invalid priority. Must be one of: critical, high, medium, low",
+    });
+    return;
+  }
+
+  if (status && !VALID_STATUSES.includes(status)) {
+    res.status(HTTP_STATUS.BAD_REQUEST).json({
+      message:
+        "Invalid status. Must be one of: open, in-progress, resolved",
+    });
+    return;
+  }
+
+  const updatedTicket = ticketService.updateTicket(id, {
+    priority,
+    status,
+  });
+
+  if (!updatedTicket) {
+    res.status(HTTP_STATUS.NOT_FOUND).json({
+      message: "Ticket not found",
+    });
+    return;
+  }
+
+  res.status(HTTP_STATUS.OK).json({
+    message: "Ticket updated successfully",
+    data: updatedTicket,
+  });
+};
