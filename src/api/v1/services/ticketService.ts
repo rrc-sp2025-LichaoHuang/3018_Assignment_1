@@ -118,3 +118,17 @@ export const updateTicket = (
 
   return structuredClone(tickets[index]);
 };
+
+/**
+ * Delete ticket by ID
+ */
+export const deleteTicket = (id: number): boolean => {
+  const index = tickets.findIndex((ticket) => ticket.id === id);
+
+  if (index === -1) {
+    return false;
+  }
+
+  tickets.splice(index, 1);
+  return true;
+};
