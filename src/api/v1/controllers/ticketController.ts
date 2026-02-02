@@ -24,3 +24,20 @@ export const getAllTickets = (req: Request, res: Response): void => {
     data: tickets,
   });
 };
+
+export const getTicketById = (req: Request, res: Response): void => {
+    const id = Number(req.params.id);
+    const ticket = ticketService.getTicketById(id);
+
+    if(!ticket) {
+        res.status(HTTP_STATUS.NOT_FOUND).json({
+            message: "Ticket not found."
+        });
+        return;
+    }
+
+    res.status(HTTP_STATUS.OK).json({
+        message: "ticket retrieved successfully.",
+        data: ticket
+    });
+};
