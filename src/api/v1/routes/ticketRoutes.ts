@@ -16,3 +16,9 @@ const router = Router();
  */
 router.get("/", getAllTickets);
 
+/**
+ * GET /api/v1/tickets/:id
+ * Get ticket by ID
+ */
+router.get("/:id", getTicketById);
+
