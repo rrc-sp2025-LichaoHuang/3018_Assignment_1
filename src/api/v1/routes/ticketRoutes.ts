@@ -46,3 +46,4 @@ router.delete("/:id", deleteTicket);
  */
 router.get("/:id/urgency", getTicketUrgency);
 
+export default router;
